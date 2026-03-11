@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Amazon Redshift Daru Party Demo</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+padding:30px;
+line-height:1.6;
+}
+
+h1{
+text-align:center;
+color:#00ffd5;
+text-shadow:0 0 10px cyan;
+}
+
+h2{
+color:#ffd54f;
+margin-top:40px;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+}
+
+table{
+border-collapse:collapse;
+margin-top:15px;
+width:100%;
+}
+
+table,th,td{
+border:1px solid white;
+padding:10px;
+}
+
+code{
+background:black;
+padding:10px;
+display:block;
+margin-top:10px;
+color:#00ff90;
+}
+
+ul{
+margin-top:10px;
+}
+
+button{
+padding:12px 20px;
+margin-top:15px;
+border:none;
+background:#00ffd5;
+font-weight:bold;
+cursor:pointer;
+border-radius:6px;
+}
+
+button:hover{
+background:#00bfa5;
+}
+
+/* Beer animation */
+
+.beer-area{
+text-align:center;
+margin:30px 0;
+}
+
+.beer{
+font-size:40px;
+margin:10px;
+display:inline-block;
+animation:floatBeer 3s infinite ease-in-out;
+}
+
+.beer:nth-child(2){
+animation-delay:1s;
+}
+
+.beer:nth-child(3){
+animation-delay:2s;
+}
+
+@keyframes floatBeer{
+0%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+100%{transform:translateY(0)}
+}
+
+/* Gaming cards */
+
+.card{
+background:rgba(0,0,0,0.5);
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 15px cyan;
+margin-top:25px;
+}
+
+/* simulation */
+
+.sim{
+display:flex;
+gap:20px;
+margin-top:20px;
+}
+
+.node{
+flex:1;
+background:#111;
+padding:20px;
+border-radius:8px;
+text-align:center;
+border:2px solid #00ffd5;
+}
+
+.result{
+margin-top:20px;
+font-size:18px;
+color:#00ffd5;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Amazon Redshift Explained Using Daru Party 🍺</h1>
+
+<div class="beer-area">
+<span class="beer">🍺</span>
+<span class="beer">🍺</span>
+<span class="beer">🍺</span>
+</div>
+
+<div class="card">
+
+<h2>1. The Situation (Normal Database)</h2>
+
+<p>
+Imagine Parul University B.Tech students organize a huge daru party in the hostel.
+</p>
+
+<p>There are 1000 students and the organizer is collecting data like:</p>
+
+<ul>
+<li>Student Name</li>
+<li>Drink Type</li>
+<li>Number of Bottles</li>
+<li>Time of Drinking</li>
+<li>Dance Level</li>
+</ul>
+
+<p>Example data:</p>
+
+<table>
+<tr>
+<th>Student</th>
+<th>Drink</th>
+<th>Bottles</th>
+<th>Time</th>
+<th>Dance Level</th>
+</tr>
+
+<tr>
+<td>Rahul</td>
+<td>Beer</td>
+<td>3</td>
+<td>10 PM</td>
+<td>Medium</td>
+</tr>
+
+<tr>
+<td>Aman</td>
+<td>Whiskey</td>
+<td>5</td>
+<td>11 PM</td>
+<td>Crazy</td>
+</tr>
+
+<tr>
+<td>Priya</td>
+<td>Vodka</td>
+<td>2</td>
+<td>9 PM</td>
+<td>Smooth</td>
+</tr>
+
+</table>
+
+<p>
+Now imagine lakhs of rows of data because the party goes on every weekend.
+</p>
+
+<p>
+If the organizer stores this data in a normal database, asking questions like:
+</p>
+
+<ul>
+<li>Who drinks the most?</li>
+<li>Which drink is most popular?</li>
+<li>Which department drinks the most?</li>
+</ul>
+
+<p>
+will be very slow.
+</p>
+
+<p>
+It’s like one small student trying to count empty bottles in the entire hostel.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>2. Enter Amazon Redshift 🚀</h2>
+
+<p>
+Now imagine the organizer brings a super intelligent analytics team with powerful computers.
+</p>
+
+<p>
+That system is Amazon Redshift.
+</p>
+
+<p>
+It is a data warehouse designed to analyze massive amounts of data very fast.
+</p>
+
+<p>
+Instead of slow counting, Redshift analyzes everything instantly.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>3. Column Storage Example 🍻</h2>
+
+<p>Normal databases store data row by row.</p>
+
+<code>
+Rahul | Beer | 3 | 10 PM | Medium
+Aman | Whiskey | 5 | 11 PM | Crazy
+</code>
+
+<p>But Amazon Redshift stores data column-wise.</p>
+
+<code>
+Student → Rahul, Aman, Priya  
+Drink → Beer, Whiskey, Vodka  
+Bottles → 3,5,2
+</code>
+
+<p>
+Now if the organizer asks:
+</p>
+
+<p><b>Which drink is most popular?</b></p>
+
+<p>
+Redshift only scans Drink column.
+</p>
+
+<p>
+Not the whole table.
+</p>
+
+<p>
+Result: Super fast analysis
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>4. Parallel Processing (Many Students Counting Bottles)</h2>
+
+<p>
+Imagine the next morning hostel warden asks:
+</p>
+
+<p><b>Count all empty bottles.</b></p>
+
+<p>
+Instead of one student counting, 50 students start counting together.
+</p>
+
+<code>
+Group 1 → Beer bottles  
+Group 2 → Whiskey bottles  
+Group 3 → Vodka bottles
+</code>
+
+<p>
+Everyone works at the same time.
+</p>
+
+<p>
+This is how Amazon Redshift nodes work.
+</p>
+
+<p>
+Multiple computers analyze data simultaneously.
+</p>
+
+<p>
+Result: Extremely fast queries
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>⚡ Interactive Redshift Simulation</h2>
+
+<p>Click to simulate parallel counting of bottles.</p>
+
+<button onclick="runSimulation()">Run Redshift Simulation</button>
+
+<div class="sim">
+
+<div class="node" id="node1">
+Node 1<br>
+Beer Bottles<br>
+<span id="beer">0</span>
+</div>
+
+<div class="node" id="node2">
+Node 2<br>
+Whiskey Bottles<br>
+<span id="whiskey">0</span>
+</div>
+
+<div class="node" id="node3">
+Node 3<br>
+Vodka Bottles<br>
+<span id="vodka">0</span>
+</div>
+
+</div>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<div class="card">
+
+<h2>5. Real Example Query</h2>
+
+<code>
+SELECT drink, COUNT(*)
+FROM party_data
+GROUP BY drink;
+</code>
+
+<table>
+
+<tr>
+<th>Drink</th>
+<th>Count</th>
+</tr>
+
+<tr>
+<td>Beer</td>
+<td>5000</td>
+</tr>
+
+<tr>
+<td>Whiskey</td>
+<td>3000</td>
+</tr>
+
+<tr>
+<td>Vodka</td>
+<td>2000</td>
+</tr>
+
+</table>
+
+<p><b>Beer is the king of the party</b></p>
+
+</div>
+
+<div class="card">
+
+<h2>6. Simple Definition for B.Tech Students</h2>
+
+<p>
+Amazon Redshift = A super powerful AWS data warehouse that analyzes huge datasets extremely fast.
+</p>
+
+<ul>
+<li>Normal database → One drunk guy counting bottles</li>
+<li>Amazon Redshift → Entire hostel counting bottles together</li>
+</ul>
+
+</div>
+
+</div>
+
+<script>
+
+function runSimulation(){
+
+let beer=5000
+let whiskey=3000
+let vodka=2000
+
+let i=0
+
+let interval=setInterval(function(){
+
+document.getElementById("beer").innerText=Math.min(i*50,beer)
+document.getElementById("whiskey").innerText=Math.min(i*30,whiskey)
+document.getElementById("vodka").innerText=Math.min(i*20,vodka)
+
+i++
+
+if(i>100){
+clearInterval(interval)
+document.getElementById("result").innerText="⚡ Parallel nodes finished counting bottles instantly!"
+}
+
+},30)
+
+}
+
+</script>
+
+</body>
+</html>
